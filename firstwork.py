@@ -1,33 +1,31 @@
-from telegram import Update
-from telegram.ext import Application, MessageHandler, ContextTypes, filters
-
-TOKEN = "8675396543:AAFtwByFZcnxTdgLLSOBGxEzdOfBGV_kqKw"
-
-async def meme(update: Update, context: ContextTypes.DEFAULT_TYPE):
-
-    if not update.message or not update.message.text:
-        return
-
-    text = update.message.text.lower()
-
-    if text == "мысықтар":
-        await update.message.reply_photo(
-            photo="https://cataas.com/cat"
-        )
-    elif text == "иттер":
-        await update.message.reply_photo(
-            photo="https://i.imgur.com/W89e4qX.jpeg"
-        )
-    elif text == "мультик":
-        await update.message.reply_photo(
-            photo="https://i.imgur.com/rd4K81Y.png"
-        )
+def chekc_age(age):
+    if age < 14:
+        return "Бала"
+    elif age < 18:
+        return "Подросток"
     else:
-        await update.message.reply_text(f'"{update.message.text}" туралы мем іздеп жатырмын...')
+        return "Взрослый"
 
 
-app = Application.builder().token(TOKEN).build()
+    def count_pair(num):
+        count = 0
+        for n in num:
+            if n % 2 == 0:
+                count += 1
+                return count
 
-app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, meme))
+print(count_pair([1, 2, 3, 4, 5, 6]))
 
-app.run_polling()
+
+
+import json
+
+def best_player():
+    try:
+        with open("players.json", 'r', encoding='utf-8') as f:
+    except(FileNotFoundErrror, json.JSONDecodeError):
+        return None
+    if not players:
+        return None
+
+    return max(players, key=players.get)

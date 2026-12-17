@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <title>Менің тапсырмаларым</title>
+
+  <style>
+    body {
+        font-family: Arial, sans-serif;
+        max-width: 600px;
+        margin: 40px auto;
+    }
+
+    input {
+        padding: 8px;
+        width 300px;
+    }
+
+    button {
+       padding: 8px 12px;
+    }
+
+    li {
+        margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Менің тапсырмаларым</h1>
+
+  <input
+      type="text"
+      id="titleInput"
+      placeholder="тапсырманы енгізіңіз"
+  >
+
+  <button onclick="addTask()">
+      Қосу
+  </button>
+
+  <ul id="taskList"></ul>
+
+  <script>
+
+      async function loadTasks() {
+
+          const response =
+              await fetch("http://127.0.0.1:5000/api/tasks")
+
+          const tasks =
+              await response.json();
+
+          const taskList = 
+              document.getElementById("taskList");
+
+          list.innerHTML = "";
+
+          tasks.forEach(task => {
+              
+              const li = 
+                  document.createElement("li");
+
+                  li.textContent =
+                      '$(task.id). $(task.title)';
+
+                  list.appendChild(li);
+
+          });
+        }
+
+
+        async function addTask() {
+
+            const title =
+                document.getElementById("titleInput").value;
+
+            await fetch(
+                "http://127.0.0.1:5000/api/tasks", 
+                {
+                    method: "POST",
+               
+                    headers: {
+                        "Content-Type": "application/json"
+                   },
+                   body: JSON.stringify({ 
+                    title: title 
+                   })
+                }
+            );
+
+            document.getElementById("titleInput").value = "";
+            
+            loadTasks();
+      
+        }
+
+
+        loadTasks();
+
+        </script>
+
+</body>
+</html>
